@@ -15,12 +15,12 @@ The nodes are connected through two pointers. Node A's next references Node B. N
 
 Hence the Circular List is a data representation of our slide show. The node that is being displayed gives its data (image location) to be downloaded. When we click on the next/previous button, we call the CircularList's interface functions to traverse through the slide show.
 
-Circular List's public interface:
+### Circular List's public interface
 
-insert
-remove
-stepPrev
-stepNext 
+* insert
+* remove
+* stepPrev
+* stepNext 
 
 When the user goes to the admin page and inputs the picture and text, we call insert on the CircularList.
 When the user is viewing their SlideShow and clicks next and previous, we call stepPrev and stepNext on the CircularList.
