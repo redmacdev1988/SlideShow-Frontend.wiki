@@ -134,7 +134,7 @@ Thus, our circular list keeps track of the data involved.
 
 # Description
 
-When the browser first loads, it gets all the data from the Mongo DB via an array:
+When the browser first loads, it gets all the data objects from the Mongo DB and returns it to us in the form of an array. In other words, this array is a list of objects, where each object contains name of the file, description, url location, etc.
 
 **preloader.js**
 <pre>
@@ -144,4 +144,10 @@ fetch("http://xxx.xxx.xx.xxx/pictorials")
     // data is an array of all the info
 }
 </pre>
+
+Once we have this array, we can extract the url data from it. Then use the url to load the image and display it onto our browser. 
+
+There is a description functionality where when we click on the description button, it shows the description related to this image.  Typically, you can do this by getting the name of the currently displayed image, traverse the list and look for this name. When we have a match, we return the description.
+
+However, 
 
