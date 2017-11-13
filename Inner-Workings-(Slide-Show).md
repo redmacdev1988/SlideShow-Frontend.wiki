@@ -150,7 +150,9 @@ fetch("http://xxx.xxx.xx.xxx/pictorials")
 }
 </pre>
 
-![](https://github.com/redmacdev1988/SlideShow-Frontend/blob/master/about-resources/fetched-data.jpg)
+What you get back is an array of objects:
+
+<img src="https://github.com/redmacdev1988/SlideShow-Frontend/blob/master/about-resources/fetched-data.jpg" />
 
 However, there is a small issue. Our CircularList's data is for Strings only, and thus cannot take the objects into it. We can surely implement the list so that it takes in objects of type Pictorial, where Pictorial has filename, url, description text, etc. However, as of now, the list just takes in Strings. When it tries to find matches, it does so by doing a string comparison:
 
