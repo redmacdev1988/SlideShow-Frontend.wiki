@@ -137,7 +137,7 @@ Thus, our circular list keeps track of the data involved.
 
 # Description Text
 
-![](https://github.com/redmacdev1988/SlideShow-Frontend/blob/master/description-innerworkings.jpg)
+![](https://github.com/redmacdev1988/SlideShow-Frontend/blob/master/about-resources/description-innerworkings.jpg)
 
 When the browser first loads, it gets all the data objects from the Mongo DB and returns it to us in the form of an array. In other words, this array is a list of objects, where each object contains name of the file, description, url location, etc.
 
