@@ -17,7 +17,7 @@ Each node represents a pictorial. The pictorial is simply a large image that the
 
 The circular list is just a collection of nodes, connected by their previous and next references. Node A's next references Node B. Node B's previous references Node A. 
 
-Hence the Circular List is a data representation of our slide show. The node that is being displayed is being pointed to by the "now" reference. When we click on the next/previous button, we call the CircularList's interface functions to traverse through the slide show, and as a result, the "now" reference changes to reflect which image should be shown. 
+Hence the Circular List is a data representation of our slide show. The node that is being displayed is being pointed to by the "now" reference. When we click on the next/previous button, we call the CircularList's interface functions to traverse the "now" reference.
 
 ### Circular List's public interface
 
