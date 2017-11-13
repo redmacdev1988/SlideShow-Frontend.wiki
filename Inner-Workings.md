@@ -1,5 +1,7 @@
 # Circular List
 
+![](https://github.com/redmacdev1988/SlideShow-Frontend/blob/master/circular.jpg)
+
 The circular list is a collection of nodes. Each node has 3 properties:
 
 1) data - contain the location of the image to download from (i.e http://X2X.XXX.X3.2X1/ao-nang-tossed-icecream.jpg)
