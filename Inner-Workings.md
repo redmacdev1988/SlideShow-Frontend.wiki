@@ -131,3 +131,17 @@ Thus, our circular list keeps track of the data involved.
   }
 </pre>
 
+
+# Description
+
+When the browser first loads, it gets all the data from the Mongo DB via an array:
+
+**preloader.js**
+<pre>
+fetch("http://xxx.xxx.xx.xxx/pictorials")
+    .then((resp) => resp.json()) // Transform the data into json
+    .then(function(data) {
+    // data is an array of all the info
+}
+</pre>
+
