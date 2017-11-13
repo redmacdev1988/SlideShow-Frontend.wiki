@@ -176,9 +176,15 @@ Now, this gives the situation of having 2 arrays:
 
 When we want the description of the current image, we'd get the name of the image we're currently on, and try to find it in the data objects array. When found, we return the description.
 
+![](https://github.com/redmacdev1988/SlideShow-Frontend/blob/master/timeliner_o_of_n.jpg)
+
 Even though this works, its always an O(n) operation because we have to traverse through the data object array to find that file name. This is not very wieldy on an browser.
 
-What we can do is to implement a hash table where given the name of the current image, the hash table will spit back out the pictorial in O(1) time.
+In this particular situation, a better solution is to use a hash table because in average case, its O(1). Given the name of the current image, the hash table will spit back out the pictorial data in O(1) time. 
+
+# Hash Table
+
+
 
 
 
