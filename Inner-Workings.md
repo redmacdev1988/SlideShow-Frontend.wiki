@@ -141,13 +141,44 @@ When the browser first loads, it gets all the data objects from the Mongo DB and
 fetch("http://xxx.xxx.xx.xxx/pictorials")
     .then((resp) => resp.json()) // Transform the data into json
     .then(function(data) {
-    // data is an array of all the info
+    // data is an array of all the pictorial data.
 }
 </pre>
 
-Once we have this array, we can extract the url data from it. Then use the url to load the image and display it onto our browser. 
+However, there is a small issue. Our CircularList's data is for Strings only, and thus cannot take the objects into it. We can surely implement the list so that it takes in objects of type Pictorial, where Pictorial has filename, url, description text, etc. However, as of now, the list just takes in Strings. When it tries to find matches, it does so by doing a string comparison:
 
-There is a description functionality where when we click on the description button, it shows the description related to this image.  Typically, you can do this by getting the name of the currently displayed image, traverse the list and look for this name. When we have a match, we return the description.
+**CircularList.js**
+<pre>
+    function dataMatches (data1, data2) {
+        return (data1.toUpperCase() === data2.toUpperCase());
+    };
+</pre>
 
-However, 
+If we were to implement Pictorial object we'd do something like:
+<pre>
+    function dataMatches (data1, data2) {
+        return (data1.filename.toUpperCase() === data2.filename.toUpperCase());
+    };
+</pre>
+
+Hence in our front end code, we can only insert ur locations like so:
+<pre>
+    function setupTimeline(timeline, downloadLocations) {
+        for (var index = 0; index < downloadLocations.length; index++) {
+            timeline.insertTimeFrame(downloadLocations[index]);
+        }
+    }
+</pre>
+
+Now, this gives the situation of having 2 arrays:
+1) An array of image url locations. 
+2) An array of all data objects {filename, description text,..etc} 
+
+When we want the description of the current image, we'd get the name of the image we're currently on, and try to find it in the data objects array. When found, we return the description.
+
+Even though this works, its always an O(n) operation because we have to traverse through the data object array to find that file name. This is not very wieldy on an browser.
+
+What we can do is to implement a hash table where given the name of the current image, the hash table will spit back out the pictorial in O(1) time.
+
+
 
