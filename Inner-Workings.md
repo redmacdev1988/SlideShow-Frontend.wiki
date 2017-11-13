@@ -184,6 +184,12 @@ In this particular situation, a better solution is to use a hash table because i
 
 # Hash Table
 
+* The hash table takes in file names, String types. The hash is calculated via the sum of (ASCII value of each character * index of each character). 
+
+* If and when file names are hashed to the same location, I used a queue to keep them in order. Due to it being a Queue, we only need next reference for the Node.
+
+* The hash table has 31 entries. We use prime number so that if we have a particular number set such as {10, 20, 30, 40...etc}, using a prime number would give us different remainders. If we were to use say 4, then the remainders will always hash to similar locations. In other words,
+ the reason prime numbers are used is to neutralize the effect of patterns in the keys in the distribution of collisions of a hash function. (http://shanghaiseagull.com/index.php/2017/09/11/why-do-hash-functions-use-prime-numbers/)
 
 
 
