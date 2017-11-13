@@ -81,3 +81,57 @@ Thus, we check if the node is at the head. If it is, we do a head removal. We ch
         console.log(data + " cannot be found in our list.");
     };
 </pre>
+
+
+# TimeLiner
+The circular list is used by the class Timeliner. Timeliner simply has the interface to let javascript tell it what we want to do as far as showing off images.
+
+<pre>
+    function TimeLiner() {
+        this.circularList = new CircularList();
+
+        // insertTimeFrame
+        // currentFrame
+        // nextFrame
+        // previousFrame
+        // setCurrentToFirstFrame
+        // setCurrentToLastFrame
+        // displayAllFrames 
+}
+</pre>
+
+So for example, if the next button is pressed, we call nextFrame. If the previous button is pressed, we can previousFrame. Each function satisfies a certain functionality from the javascript calls.
+
+When we have the url locations of the images, we insert it like so:
+<pre>
+    timeline.insertTimeFrame("http://xxx.xx.xxx.xxx/my-image.jpg");
+</pre>
+
+Thus, our circular list keeps track of the data involved. 
+
+# Displaying the Images
+
+1) we create a javascript Image object.
+2) we get the url of the image location
+3) assign the url of the image to the Image's src property
+4) run the onload function
+
+<pre>
+    function loadImage(timeline) {
+        var img = new Image(), url = timeline.currentFrame().data;
+        img.src = url;
+
+        img.onload = function() {
+            var body = document.getElementsByTagName(BODY_CLASS)[0];
+            body.style.backgroundImage = "url(" + url + ")";
+
+        setTimeout( // remove loader
+            function() {
+                var loader = document.getElementById(LOADER_ID);
+                if(loader)
+                    body.removeChild(loader);
+            }, 200);
+        };
+    }
+</pre>
+
