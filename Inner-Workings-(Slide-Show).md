@@ -150,6 +150,8 @@ fetch("http://xxx.xxx.xx.xxx/pictorials")
 }
 </pre>
 
+![](https://github.com/redmacdev1988/SlideShow-Frontend/blob/master/about-resources/fetched-data.jpg)
+
 However, there is a small issue. Our CircularList's data is for Strings only, and thus cannot take the objects into it. We can surely implement the list so that it takes in objects of type Pictorial, where Pictorial has filename, url, description text, etc. However, as of now, the list just takes in Strings. When it tries to find matches, it does so by doing a string comparison:
 
 **CircularList.js**
@@ -180,8 +182,6 @@ Now, this gives the situation of having 2 arrays:
 2) An array of all data objects {filename, description text,..etc} 
 
 When we want the description of the current image, we'd get the name of the image we're currently on, and try to find it in the data objects array. When found, we return the description.
-
-![](https://github.com/redmacdev1988/SlideShow-Frontend/blob/master/timeliner_o_of_n.jpg)
 
 Even though this works, its always an O(n) operation because we have to traverse through the data object array to find that file name. This is not very wieldy on an browser.
 
