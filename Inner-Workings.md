@@ -1,15 +1,15 @@
 # Circular List
 
-The circular is a collection of nodes. Each node has 3 properties:
+The circular list is a collection of nodes. Each node has 3 properties:
 
-1) data - contain the location of the image to download from (http://X2X.XXX.X3.2X1/ao-nang-tossed-icecream.jpg)
-The data is fed into javascript's Image object, and then later have CSS's download the image into the background.
+1) data - contain the location of the image to download from (i.e http://X2X.XXX.X3.2X1/ao-nang-tossed-icecream.jpg)
+The data is fed into javascript's Image object. Then we have CSS download the image into the background.
 
 2) next reference - keep track of which node is after this node.
 
 3) previous reference - keeps track of which node is before this node.
 
-Each node present the pictorial. The pictorial is simply a large image that the user have uploaded onto the backend server. The pictorial is an image that's larger than 1600 by 1200. 
+Each node represents a pictorial. The pictorial is simply a large image that the user have uploaded onto the backend server. The pictorial is an image that's larger than 1600 by 1200. 
 
 The nodes are connected through two pointers. Node A's next references Node B. Node B's previous references Node A. 
 
@@ -24,3 +24,49 @@ Hence the Circular List is a data representation of our slide show. The node tha
 
 When the user goes to the admin page and inputs the picture and text, we call insert on the CircularList.
 When the user is viewing their SlideShow and clicks next and previous, we call stepPrev and stepNext on the CircularList.
+
+### insertion
+
+We basically test for 2 cases. 
+
+1) If both references are null, we simply create a new Node and then have both head and tail point to it.
+2) If some nodes exist, the list grows via the tail reference. The head is anchored and does not move. When we remove data, the head moves. When we insert data, the tail moves.
+
+<pre>
+        if (head === null && tail === null) {
+           head = new ListNode(data, null, null);
+           tail = head;
+        } else {
+           tail = new ListNode(data, tail, head);
+           tail.prev.next = tail;
+           head.prev = tail;
+        }
+</pre>
+
+### remove
+
+Insertion and moving through the circular list is very straightforward.
+However, 
+
+<pre>
+    this.remove = function(data) {
+        console.log("-- we want to remove {" + data + "} --");
+
+        if (isEmpty()) {
+          console.log("Nothing to remove because list is empty");
+          return;
+        }
+
+        var traversal = head;
+        if(removeLastNode(traversal)) return;
+        do {
+            if (dataMatches(data.toUpperCase(), traversal.data.toUpperCase())) {
+              if (removeNodeAtHead(traversal)) return;
+              if (removeNodeAtTail(traversal)) return;
+              if (removeNodeInBetween(traversal)) return;
+            }
+            traversal = traversal.next;
+        } while (traversal != head);
+        console.log(data + " cannot be found in our list.");
+    };
+</pre>
