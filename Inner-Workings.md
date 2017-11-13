@@ -122,21 +122,11 @@ Thus, our circular list keeps track of the data involved.
     function loadImage(timeline) {
     var img = new Image(), url = timeline.currentFrame().data;
   
-    console.log("loadImage - image source--");
-    console.log(img.src);
-
     img.onload = function() {
         var body = document.getElementsByTagName(BODY_CLASS)[0];
         body.style.backgroundImage = "url(" + url + ")";
-
-        setTimeout( // remove loader
-            function() {
-                var loader = document.getElementById(LOADER_ID);
-                if(loader)
-                body.removeChild(loader);
-            }, 200);
-        };
-      img.src = url;
+    };
+    img.src = url;
       
   }
 </pre>
