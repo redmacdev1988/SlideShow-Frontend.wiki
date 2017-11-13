@@ -84,6 +84,7 @@ Thus, we check if the node is at the head. If it is, we do a head removal. We ch
 
 
 # TimeLiner
+
 The circular list is used by the class Timeliner. Timeliner simply has the interface to let javascript tell it what we want to do as far as showing off images.
 
 <pre>
@@ -133,6 +134,8 @@ Thus, our circular list keeps track of the data involved.
 
 
 # Description Text
+
+![](https://github.com/redmacdev1988/SlideShow-Frontend/blob/master/description-innerworkings.jpg)
 
 When the browser first loads, it gets all the data objects from the Mongo DB and returns it to us in the form of an array. In other words, this array is a list of objects, where each object contains name of the file, description, url location, etc.
 
