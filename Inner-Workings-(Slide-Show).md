@@ -13,7 +13,7 @@ Each node represents a pictorial. The pictorial is simply a large image that the
 
 # Circular List
 
-![](https://github.com/redmacdev1988/SlideShow-Frontend/blob/master/circular.jpg)
+![](https://github.com/redmacdev1988/SlideShow-Frontend/blob/master/about-resources/circular.jpg)
 
 The circular list is just a collection of nodes, connected by their previous and next references. Node A's next references Node B. Node B's previous references Node A. 
 
