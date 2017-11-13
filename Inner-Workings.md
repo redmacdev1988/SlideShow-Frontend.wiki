@@ -85,6 +85,8 @@ Thus, we check if the node is at the head. If it is, we do a head removal. We ch
 
 # TimeLiner
 
+![](https://github.com/redmacdev1988/SlideShow-Frontend/blob/master/about.jpg)
+
 The circular list is used by the class Timeliner. Timeliner simply has the interface to let javascript tell it what we want to do as far as showing off images.
 
 <pre>
