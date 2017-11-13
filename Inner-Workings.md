@@ -45,8 +45,15 @@ We basically test for 2 cases.
 
 ### remove
 
-Insertion and moving through the circular list is very straightforward.
-However, 
+Removing nodes involves three basic situations:
+
+1) removing at the head
+2) removing in between
+3) removing at the tail
+
+We go through the list and find if the node data matches. If it does, we are given the reference of the node we want to remove. The thing is, removal is different depending on if the node to be removed is at the head, tail or within the list.
+
+Thus, we check if the node is at the head. If it is, we do a head removal. We check if the node to be removed is at the end. If it is, we do a tail removal. And if the node is somewhere within the list, we do a standard removal. 
 
 <pre>
     this.remove = function(data) {
