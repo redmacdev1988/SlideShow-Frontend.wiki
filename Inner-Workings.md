@@ -111,27 +111,33 @@ Thus, our circular list keeps track of the data involved.
 
 # Displaying the Images
 
-1) we create a javascript Image object.
-2) we get the url of the image location
-3) assign the url of the image to the Image's src property
-4) run the onload function
+1) we create a javascript Image object: document.createElement('img') or Image()
 
+2) we get the url of the image location: timeline.currentFrame().data
+
+3) assign the url of the image to the Image's src property.
+
+4) run the onload function. Once the image has been downloaded by the browser, the onload is called. Thus, in onload, we then use DOM's style property to set the image as the background. 
 <pre>
     function loadImage(timeline) {
-        var img = new Image(), url = timeline.currentFrame().data;
-        img.src = url;
+    var img = new Image(), url = timeline.currentFrame().data;
+  
+    console.log("loadImage - image source--");
+    console.log(img.src);
 
-        img.onload = function() {
-            var body = document.getElementsByTagName(BODY_CLASS)[0];
-            body.style.backgroundImage = "url(" + url + ")";
+    img.onload = function() {
+        var body = document.getElementsByTagName(BODY_CLASS)[0];
+        body.style.backgroundImage = "url(" + url + ")";
 
         setTimeout( // remove loader
             function() {
                 var loader = document.getElementById(LOADER_ID);
                 if(loader)
-                    body.removeChild(loader);
+                body.removeChild(loader);
             }, 200);
         };
-    }
+      img.src = url;
+      
+  }
 </pre>
 
