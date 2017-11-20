@@ -2,7 +2,8 @@ Go to http://13x.5x.xx5.x5x/admin/index.html for the admin section.
 
 # Creating Pictorial
 
-First step is to click on the browse button to get an image. Then click upload. 
+First, to click on the browse button to upload an image from your computer. 
+Then click upload. 
  
 ![](https://github.com/redmacdev1988/SlideShow-Frontend/blob/master/about-resources/create_pictorial.jpg)
 
