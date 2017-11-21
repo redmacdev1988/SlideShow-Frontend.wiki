@@ -97,7 +97,9 @@ This function is the embodiment of how I first created the UL element, then crea
 
 http://shanghaiseagull.com/index.php/2017/11/21/using-request-object-to-make-web-requests/
 
-The basic idea is that we make a new Request object and inject a dictionary in their to specify what kind of request we want to make.
+The basic idea is that 
+1) we make a new Request object and send it off to the server
+2  inject a dictionary into the Request to specify what kind of request we want to make.
 
 
 Data appended to the URL appears in the params property on the server's request object.
@@ -112,3 +114,9 @@ Data appended into the body property "key1=value1&key2=value2" will appear in th
             'Content-Type': 'application/x-www-form-urlencoded'
         })
     });
+
+So on the server side, you cans imply go:
+
+    req.body.description 
+
+and you'll get the value that you passed on the client side.
