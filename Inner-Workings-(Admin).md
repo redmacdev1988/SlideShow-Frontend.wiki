@@ -31,13 +31,12 @@ This API endpoint will return all the data that represents our pictorials in the
     }
 
 
-
 We then use a promise to plaster all the received data into our div via the function plasterDataIntoElementID().
-Notice gDescriptionData. This is the reference to the fetched array of data that we will use to put 
+We inject the data array into plasterDataIntoElementID so that we can access the data we need.
 
     var dataPlasteredIn = new Promise(
         function (resolve, reject) {
-            if (plasterDataIntoElementID(gDescriptionData, EDITING_SECTION_ID)) { resolve("plastered"); }
+            if (plasterDataIntoElementID(data, EDITING_SECTION_ID)) { resolve("plastered"); }
             else { reject("Error"); }
         }
     ); //Promise
