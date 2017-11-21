@@ -26,7 +26,7 @@ I use js's fetch function to get all the data from url http://1x8.xxx.8x.2x1/pic
 This API endpoint will return all the data that represents our pictorials in the slideshow.
 
 `
-    fetch(API_URL).then((resp) => resp.json()) // Transform the data into json
+    fetch(API_URL).then((resp) => resp.json()) 
         .then(function(data) {
         
     }
@@ -47,8 +47,7 @@ We then use a promise to plaster all the received data into our div via the func
 
 We basically use JS to create a UL element. Then use a loop to append LI elements as children under that UL list.
 
-`
-    function plasterDataIntoElementID(dataArray, elementID) {
+`   function plasterDataIntoElementID(dataArray, elementID) {
         // code
         var container = createElement("ul", containerAttributes);
         container.appendChild(createTitleLabel());
