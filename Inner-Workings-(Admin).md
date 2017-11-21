@@ -47,13 +47,22 @@ Notice gDescriptionData. This is the reference to the fetched array of data that
 We basically use JS to create a UL element. Then use a loop to append LI elements as children under that UL list.
 
     function plasterDataIntoElementID(dataArray, elementID) {
-        // code
+        var containerAttributes = [];
+        containerAttributes.push({
+            name : "class",
+            value : "list-group"
+        });
+
         var container = createElement("ul", containerAttributes);
         container.appendChild(createTitleLabel());
 
         for (var i = 0; i < dataArray.length; i++) {
-            container.appendChild(createSection(i));
+            container.appendChild(createSection(i, dataArray));
         }
-        // code
+
+        if (document.getElementById(elementID).appendChild(container))
+            return true;
+
+        return false;
     }
 
