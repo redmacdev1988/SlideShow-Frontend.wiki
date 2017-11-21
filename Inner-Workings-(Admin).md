@@ -13,8 +13,8 @@ We have a form that does a POST request to our server. From there, the API serve
 
 For editing description, we first let the user see what's currently in the database.
 Hence, I first gave a div with id editingSection in order to reserve space to contain the data:
-<pre>
-    <div id="editingSection">
+
+`<div id="editingSection">
     </div>
-</pre>
+`
 
