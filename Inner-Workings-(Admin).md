@@ -65,3 +65,30 @@ We basically use JS to create a UL element. Then use a loop to append LI element
         return false;
     }
 
+### Notice the createElement function
+
+The createElement function simply takes in the necessities in order to create an element. Specifically it takes in a tagName so we know what kind of element to create. Then it takes in an attributes array so we know what kind of id, class, etc to assign. Text represents the textual name for this element. Finally, we append an array of other children elements onto our element.
+
+This function is the embodiment of how I first created the UL element, then created additional IL element underneath it. The data I used for text comes from the object data array fetched from the server. i.e. unique ID, file name, description text.
+ 
+
+function createElement(tagName, attributesArray, text, childrenToAppend) {
+  var element;
+  if (typeof tagName !== 'undefined') { element = document.createElement(tagName); }
+  if (typeof text !== 'undefined') { element.appendChild(document.createTextNode(text)); }
+
+  if (Array.isArray(attributesArray) && attributesArray.length > 0) {
+    for (var i = 0; i < attributesArray.length; i++) {
+        var attribute = attributesArray[i];
+        element.setAttribute(attribute.name, attribute.value);
+    }
+  }
+
+  if (Array.isArray(childrenToAppend) && childrenToAppend.length > 0) {
+    for (var i = 0; i < childrenToAppend.length; i++) {
+        element.appendChild(childrenToAppend[i]);
+    }
+  }
+  return element;
+}
+
