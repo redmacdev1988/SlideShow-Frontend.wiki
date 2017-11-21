@@ -92,3 +92,23 @@ This function is the embodiment of how I first created the UL element, then crea
         return element;
     }
 
+
+# Making request to the Server
+
+http://shanghaiseagull.com/index.php/2017/11/21/using-request-object-to-make-web-requests/
+
+The basic idea is that we make a new Request object and inject a dictionary in their to specify what kind of request we want to make.
+
+
+Data appended to the URL appears in the params property on the server's request object.
+Data appended into the body property "key1=value1&key2=value2" will appear in the body property on the server's request object.
+
+    var request = new Request(requestURL, {
+        method: 'PUT',
+        mode: 'cors',
+        body: "description="+newDescription, // 2 mb limit
+        redirect: 'follow',
+        headers: new Headers({
+            'Content-Type': 'application/x-www-form-urlencoded'
+        })
+    });
