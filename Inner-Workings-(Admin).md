@@ -28,11 +28,12 @@ This API endpoint will return all the data that represents our pictorials in the
 
     fetch(API_URL).then((resp) => resp.json()) 
         .then(function(data) {
-        
     }
 
 
+
 We then use a promise to plaster all the received data into our div via the function plasterDataIntoElementID().
+Notice gDescriptionData. This is the reference to the fetched array of data that we will use to put 
 
     var dataPlasteredIn = new Promise(
         function (resolve, reject) {
