@@ -19,4 +19,43 @@ Hence, I first gave a div with id editingSection in order to reserve space to co
     <div id="editingSection">
     </div>
 `
+the code in updatePictorials.js will inject data into this div. 
 
+I use js's fetch function to get all the data from url http://1x8.xxx.8x.2x1/pictorials/
+This API endpoint will return all the data that represents our pictorials in the slideshow.
+
+`
+    fetch(API_URL).then((resp) => resp.json()) // Transform the data into json
+        .then(function(data) {
+        
+    }
+`
+
+We then use a promise to plaster all the received data into our div via the function plasterDataIntoElementID().
+
+`
+var dataPlasteredIn = new Promise(
+        function (resolve, reject) {
+            if (plasterDataIntoElementID(gDescriptionData, EDITING_SECTION_ID)) { resolve("plastered"); }
+            else { reject("Error"); }
+        }
+    ); //Promise
+
+`
+
+### plasterDataIntoElementID()
+
+We basically use JS to create a UL element. Then use a loop to append LI elements as children under that UL list.
+
+`
+    function plasterDataIntoElementID(dataArray, elementID) {
+        // code
+        var container = createElement("ul", containerAttributes);
+        container.appendChild(createTitleLabel());
+
+        for (var i = 0; i < dataArray.length; i++) {
+            container.appendChild(createSection(i));
+        }
+        // code
+    }
+`
