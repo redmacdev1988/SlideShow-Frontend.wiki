@@ -2,13 +2,13 @@
 
 We have a form that does a POST request to our server. From there, the API server takes over and takes us to the next step:
 
-    `  
+      
     <form id="frmUploader" enctype="multipart/form-data" 
         action="http://128.xxx.83.231/api/Upload" method="POST">
         <input type="file" name="imgUploader" id="imgUploader" multiple />
         <input type="submit" name="submit" id="btnSubmit" value="Upload" />
      </form>
-    `
+    
 
 
 ### Editing description
@@ -16,38 +16,36 @@ We have a form that does a POST request to our server. From there, the API serve
 For editing description, we first let the user see what's currently in the database.
 Hence, I first gave a div with id editingSection in order to reserve space to contain the data:
 
-    `
+    
     <div id="editingSection">
     </div>
-    `
+    
 the code in updatePictorials.js will inject data into this div. 
 
 I use js's fetch function to get all the data from url http://1x8.xxx.8x.2x1/pictorials/
 This API endpoint will return all the data that represents our pictorials in the slideshow.
 
-`
+
     fetch(API_URL).then((resp) => resp.json()) 
         .then(function(data) {
         
     }
-`
+
 
 We then use a promise to plaster all the received data into our div via the function plasterDataIntoElementID().
 
-`
     var dataPlasteredIn = new Promise(
         function (resolve, reject) {
             if (plasterDataIntoElementID(gDescriptionData, EDITING_SECTION_ID)) { resolve("plastered"); }
             else { reject("Error"); }
         }
     ); //Promise
-`
 
 ### plasterDataIntoElementID()
 
 We basically use JS to create a UL element. Then use a loop to append LI elements as children under that UL list.
 
-`   function plasterDataIntoElementID(dataArray, elementID) {
+    function plasterDataIntoElementID(dataArray, elementID) {
         // code
         var container = createElement("ul", containerAttributes);
         container.appendChild(createTitleLabel());
@@ -57,4 +55,4 @@ We basically use JS to create a UL element. Then use a loop to append LI element
         }
         // code
     }
-`
+
