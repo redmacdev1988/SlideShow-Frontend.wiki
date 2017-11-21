@@ -3,7 +3,8 @@
 We have a form that does a POST request to our server. From there, the API server takes over and takes us to the next step:
 
 `  
-    <form id="frmUploader" enctype="multipart/form-data" action="http://128.xxx.83.231/api/Upload" method="POST">
+    <form id="frmUploader" enctype="multipart/form-data" 
+        action="http://128.xxx.83.231/api/Upload" method="POST">
         <input type="file" name="imgUploader" id="imgUploader" multiple />
         <input type="submit" name="submit" id="btnSubmit" value="Upload" />
      </form>
@@ -34,13 +35,12 @@ This API endpoint will return all the data that represents our pictorials in the
 We then use a promise to plaster all the received data into our div via the function plasterDataIntoElementID().
 
 `
-var dataPlasteredIn = new Promise(
+    var dataPlasteredIn = new Promise(
         function (resolve, reject) {
             if (plasterDataIntoElementID(gDescriptionData, EDITING_SECTION_ID)) { resolve("plastered"); }
             else { reject("Error"); }
         }
     ); //Promise
-
 `
 
 ### plasterDataIntoElementID()
